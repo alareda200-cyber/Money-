@@ -1,0 +1,447 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0e1a;--s1:#121828;--s2:#1a2235;--s3:#212d44;--acc:#4f8ef7;--pk:#ec4899;--gr:#22c55e;--am:#f59e0b;--rd:#ef4444;--tl:#14b8a6;--or:#f97316;--pu:#8b5cf6;--acc2:#7c6dfa;--t1:#f0f4ff;--t2:#8899bb;--t3:#4a5878}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--t1)}
+.app{max-width:430px;margin:0 auto;display:flex;flex-direction:column;min-height:700px;position:relative}
+
+/* LOGIN */
+.login-screen{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 28px;z-index:200;transition:opacity .3s,transform .3s}
+.login-screen.hide{opacity:0;transform:scale(.96);pointer-events:none}
+.login-logo{width:64px;height:64px;border-radius:22px;background:linear-gradient(135deg,var(--acc),var(--pk));display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:20px}
+.login-title{font-size:22px;font-weight:500;margin-bottom:4px;text-align:center}
+.login-sub{font-size:13px;color:var(--t2);margin-bottom:32px;text-align:center}
+.login-field{width:100%;margin-bottom:14px}
+.login-label{font-size:11px;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.login-input{width:100%;padding:13px 14px;background:var(--s2);border:1px solid rgba(255,255,255,.08);border-radius:14px;color:var(--t1);font-size:15px;outline:none;transition:border-color .15s}
+.login-input:focus{border-color:var(--acc)}
+.login-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));border:none;border-radius:14px;color:#fff;font-size:15px;font-weight:500;cursor:pointer;margin-top:6px;transition:opacity .15s}
+.login-btn:active{opacity:.85}
+.login-err{font-size:12px;color:var(--rd);text-align:center;margin-top:10px;min-height:18px}
+.pw-wrap{position:relative}
+.pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:transparent;border:none;cursor:pointer;color:var(--t3);font-size:13px;padding:4px}
+
+/* MAIN APP */
+.main-screen{opacity:0;pointer-events:none;transition:opacity .3s;display:flex;flex-direction:column;min-height:700px}
+.main-screen.show{opacity:1;pointer-events:all}
+.hdr{padding:18px 18px 0}
+.hdr-top{display:flex;justify-content:space-between;align-items:center}
+.hdr-greet{font-size:12px;color:var(--t2);margin-bottom:2px}
+.hdr-name{font-size:20px;font-weight:500}
+.av{height:34px;border-radius:20px;background:linear-gradient(135deg,var(--acc),var(--pk));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff;padding:0 12px;white-space:nowrap;cursor:pointer}
+.av:active{opacity:.8}
+.bal{margin:14px 18px 0;border-radius:20px;padding:18px;background:linear-gradient(135deg,#162553,#1c2560,#251866);border:1px solid rgba(255,255,255,.07);position:relative;overflow:hidden}
+.bal::before{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(79,142,247,.1);top:-50px;right:-40px;pointer-events:none}
+.bal-lbl{font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.bal-num{font-size:30px;font-weight:500;color:#fff;line-height:1}
+.bal-num small{font-size:14px;opacity:.6;margin-right:1px}
+.bal-row{display:flex;gap:14px;margin-top:12px}
+.bi{flex:1}.bi-lbl{font-size:10px;color:rgba(255,255,255,.4);margin-bottom:2px;display:flex;align-items:center;gap:3px}
+.bdot{width:5px;height:5px;border-radius:50%;display:inline-block}
+.bi-val{font-size:13px;font-weight:500;color:#fff}
+.tabs{display:flex;padding:12px 18px 0;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tb{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;color:var(--t2);border:1px solid transparent;flex-shrink:0;transition:background .12s,color .12s}
+.tb.on{background:var(--acc);color:#fff}
+.body{flex:1;overflow-y:auto;padding:12px 18px 80px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.pg{display:none}.pg.on{display:block;animation:pgIn .2s ease both}
+@keyframes pgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px}
+.sh-t{font-size:11px;font-weight:500;color:var(--t2);text-transform:uppercase;letter-spacing:.6px}
+.card{background:var(--s1);border-radius:16px;margin-bottom:8px;border:1px solid rgba(255,255,255,.05);overflow:hidden}
+.cat-hdr{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;user-select:none;flex:1;min-width:0}
+.cat-hdr:active{background:rgba(255,255,255,.02)}
+.ci{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.cn{flex:1;min-width:0}.cn-name{font-size:14px;font-weight:500;color:var(--t1);margin-bottom:1px}.cn-meta{font-size:11px;color:var(--t2)}
+.ca{text-align:right;flex-shrink:0}.ca-tot{font-size:13px;font-weight:500;color:var(--t1)}.ca-sub{font-size:10px;color:var(--t2)}
+.arr-btn{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.06);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:12px}
+.arr-btn:active{background:rgba(79,142,247,.25)}
+.arr-icon{width:10px;height:10px;border-right:2px solid var(--t2);border-bottom:2px solid var(--t2);transform:rotate(45deg);transition:transform .15s ease,border-color .12s;margin-top:-4px}
+.arr-icon.op{transform:rotate(-135deg);margin-top:4px;border-color:var(--acc)}
+.prog{height:2px;background:rgba(255,255,255,.06);overflow:hidden}.prog-f{height:100%}
+.items-panel{display:none;padding:4px 14px 12px;border-top:1px solid rgba(255,255,255,.05)}.items-panel.open{display:block}
+.ir{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}.ir:last-of-type{border-bottom:none}
+.iname{flex:1;font-size:13px;color:var(--t1);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;outline:none;border-radius:4px;padding:2px 4px;cursor:text}
+.iname:focus{background:rgba(79,142,247,.12);color:var(--acc);white-space:normal;overflow:visible}
+.iprice{font-size:13px;font-weight:500;color:var(--t1);min-width:40px;text-align:right;outline:none;border-radius:4px;padding:2px 4px;cursor:text}
+.iprice:focus{background:rgba(79,142,247,.12);color:var(--acc)}
+.sp{font-size:10px;padding:3px 7px;border-radius:20px;font-weight:500;cursor:pointer;flex-shrink:0;border:none}
+.sp.paid{background:rgba(34,197,94,.15);color:#4ade80}.sp.pending{background:rgba(245,158,11,.15);color:#fbbf24}
+.db{background:transparent;border:none;cursor:pointer;color:var(--t3);font-size:12px;padding:3px 5px;flex-shrink:0}.db:active{color:var(--rd)}
+.add-i{width:100%;padding:8px;border:1px dashed rgba(79,142,247,.2);background:rgba(79,142,247,.03);border-radius:8px;color:var(--acc);font-size:12px;cursor:pointer;margin-top:8px}
+.add-i:active{background:rgba(79,142,247,.1)}
+.add-cat-btn{border:1px dashed rgba(255,255,255,.1);border-radius:16px;padding:14px;cursor:pointer;text-align:center;color:var(--t2);font-size:13px;margin-bottom:8px}
+.add-cat-btn:active{border-color:var(--acc);color:var(--acc)}
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sc{background:var(--s1);border-radius:12px;padding:12px 14px;border:1px solid rgba(255,255,255,.05)}
+.sc-lbl{font-size:10px;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.sc-val{font-size:20px;font-weight:500;line-height:1}
+.donut-wrap{position:relative;width:110px;height:110px;flex-shrink:0}
+.donut-svg{width:100%;height:100%;transform:rotate(-90deg)}
+.d-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.d-pct{font-size:20px;font-weight:500;line-height:1}.d-lbl{font-size:10px;color:var(--t2);margin-top:2px}
+.leg{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.leg-d{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-right:6px}
+.leg-n{font-size:11px;color:var(--t2);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leg-v{font-size:11px;font-weight:500;color:var(--t1);margin-left:6px}
+.bar-ch{display:flex;align-items:flex-end;gap:5px;height:70px;padding-bottom:3px}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bf{width:100%;border-radius:3px 3px 0 0;min-height:3px}.bl{font-size:9px;color:var(--t3);text-align:center;width:100%}
+.mo{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;z-index:100;opacity:0;pointer-events:none;transition:opacity .2s}
+.mo.op{opacity:1;pointer-events:all}
+.mi{background:var(--s2);border-radius:20px 20px 0 0;padding:20px 18px;width:100%;transform:translateY(14px);transition:transform .22s cubic-bezier(.4,0,.2,1)}
+.mo.op .mi{transform:none}
+.mi-t{font-size:15px;font-weight:500;margin-bottom:14px}
+.mf{margin-bottom:11px}.ml{font-size:10px;color:var(--t2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+.minp{width:100%;padding:10px 12px;background:var(--s3);border:1px solid rgba(255,255,255,.08);border-radius:10px;color:var(--t1);font-size:14px;outline:none}
+.minp:focus{border-color:var(--acc)}
+.ep{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.eo{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:var(--s3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
+.eo.sl{border-color:var(--acc);background:rgba(79,142,247,.15)}
+.cp{display:flex;gap:7px;flex-wrap:wrap}
+.co{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+.co.sl{border-color:rgba(255,255,255,.55);transform:scale(1.15)}
+.mbs{display:flex;gap:8px;margin-top:14px}
+.mb{flex:1;padding:11px;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;border:none}
+.mb.cc{background:var(--s3);color:var(--t2)}.mb.cf{background:var(--acc);color:#fff}
+.empty{text-align:center;padding:24px 0;color:var(--t3);font-size:13px}
+</style>
+
+<div class="app" id="APP">
+
+  <!-- LOGIN SCREEN -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-logo">💰</div>
+    <div class="login-title">Ala ❤️ Nada</div>
+    <div class="login-sub">Finance Tracker — Sign in to continue</div>
+    <div class="login-field">
+      <div class="login-label">Username</div>
+      <input class="login-input" id="li-user" placeholder="Enter username" autocomplete="username" autocapitalize="none" onkeydown="if(event.key==='Enter')document.getElementById('li-pass').focus()">
+    </div>
+    <div class="login-field">
+      <div class="login-label">Password</div>
+      <div class="pw-wrap">
+        <input class="login-input" id="li-pass" type="password" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()" style="width:100%;padding-right:44px">
+        <button class="pw-toggle" onclick="togglePw()" id="pw-eye">👁</button>
+      </div>
+    </div>
+    <button class="login-btn" onclick="doLogin()">Sign In</button>
+    <div class="login-err" id="login-err"></div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="main-screen" id="main-screen">
+    <div class="hdr">
+      <div class="hdr-top">
+        <div><div class="hdr-greet">مرحباً 👋</div><div class="hdr-name">Manage My Expenses</div></div>
+        <div class="av" onclick="doLogout()">Ala ❤️ Nada</div>
+      </div>
+    </div>
+    <div class="bal">
+      <div class="bal-lbl">Total budget</div>
+      <div class="bal-num"><small>k </small><span id="b-total">0.00</span></div>
+      <div class="bal-row">
+        <div class="bi"><div class="bi-lbl"><span class="bdot" style="background:#4ade80"></span>Paid</div><div class="bi-val" id="b-paid">0k</div></div>
+        <div class="bi"><div class="bi-lbl"><span class="bdot" style="background:#fbbf24"></span>Pending</div><div class="bi-val" id="b-pend">0k</div></div>
+        <div class="bi"><div class="bi-lbl"><span class="bdot" style="background:#818cf8"></span>Items</div><div class="bi-val" id="b-items">0</div></div>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="tb on" onclick="ST('ov',this)">Overview</div>
+      <div class="tb" onclick="ST('exp',this)">Home</div>
+      <div class="tb" onclick="ST('per',this)">Personal</div>
+      <div class="tb" onclick="ST('bud',this)">Budget</div>
+    </div>
+    <div class="body">
+      <div class="pg on" id="pg-ov"></div>
+      <div class="pg" id="pg-exp"><div id="exp-cats"></div><div class="add-cat-btn" onclick="OAC('exp')">+ Add category</div></div>
+      <div class="pg" id="pg-per"><div id="per-cats"></div><div class="add-cat-btn" onclick="OAC('per')">+ Add category</div></div>
+      <div class="pg" id="pg-bud"><div id="bud-cats"></div><div class="add-cat-btn" onclick="OAC('bud')">+ Add category</div></div>
+    </div>
+  </div>
+
+  <div class="mo" id="MOD" onclick="if(event.target===this)CM()"><div class="mi" id="MOD-I"></div></div>
+</div>
+
+<script>
+const U='Alanada2026', P='28111210';
+const EMOJIS=['🏠','🛁','🚪','🍳','💡','🛏','🧹','👔','👟','👗','📱','💰','📅','🎯','🏋️','🎮','🍽','🪑','🧴','🔧'];
+const COLORS=['#4f8ef7','#7c6dfa','#22c55e','#f59e0b','#ef4444','#ec4899','#14b8a6','#f97316','#8b5cf6','#06b6d4'];
+
+let D={
+  exp:[
+    {id:101,name:'Kitchen',emoji:'🍳',color:'#4f8ef7',budget:20,open:false,items:[
+      {id:1001,name:'شفاط بلت ان 90سم',price:4.9,status:'paid'},
+      {id:1002,name:'شفاط مطبخ 25سم',price:1.1,status:'paid'},
+      {id:1003,name:'فلتر مياه',price:1.4,status:'paid'},
+      {id:1004,name:'حلة حوض',price:1.57,status:'paid'},
+      {id:1005,name:'خلاط مطبخ',price:2.75,status:'paid'},
+      {id:1006,name:'رخام',price:0,status:'pending'},
+    ]},
+    {id:102,name:'Bathroom',emoji:'🛁',color:'#14b8a6',budget:15,open:false,items:[
+      {id:1007,name:'سخان 60 لتر',price:4.45,status:'paid'},
+      {id:1008,name:'اكسسوارات حمام',price:0.95,status:'pending'},
+      {id:1009,name:'مرايا حمام',price:0,status:'pending'},
+    ]},
+    {id:103,name:'Apartment',emoji:'🏠',color:'#7c6dfa',budget:220,open:false,items:[
+      {id:1010,name:'بطانة فانيلا لاتيه',price:3.97,status:'paid'},
+      {id:1011,name:'خشب الشقة',price:150,status:'pending'},
+      {id:1012,name:'دهان شقة كامل',price:0,status:'pending'},
+      {id:1013,name:'مصاريف اضافية فرح',price:50,status:'pending'},
+      {id:1014,name:'مصاريف اضافية',price:5.17,status:'pending'},
+      {id:1015,name:'أدوات كهرباء',price:0,status:'pending'},
+      {id:1016,name:'وحدة شاشة',price:0,status:'pending'},
+    ]},
+    {id:104,name:'Doors',emoji:'🚪',color:'#f97316',budget:10,open:false,items:[
+      {id:1017,name:'وش اكر',price:0,status:'pending'},
+      {id:1018,name:'دهان أبواب وشباك',price:0,status:'pending'},
+    ]},
+  ],
+  per:[
+    {id:201,name:'Clothes',emoji:'👔',color:'#ec4899',budget:50,open:false,items:[
+      {id:2001,name:'بنطلون ×7',price:7,status:'pending'},
+      {id:2002,name:'راوند ×2',price:2,status:'pending'},
+      {id:2003,name:'قميص ×8',price:8,status:'pending'},
+      {id:2004,name:'طقم داخلي ×9',price:9,status:'pending'},
+      {id:2005,name:'شرابات',price:0.72,status:'pending'},
+      {id:2006,name:'جاكيت',price:2,status:'pending'},
+      {id:2007,name:'هوودي ×5',price:5,status:'pending'},
+      {id:2008,name:'تي شيرت ×7',price:7,status:'pending'},
+    ]},
+    {id:202,name:'Shoes',emoji:'👟',color:'#8b5cf6',budget:15,open:false,items:[
+      {id:2009,name:'كوتشي ×3',price:3,status:'pending'},
+      {id:2010,name:'طقم تتقيل داخلي ×5',price:5,status:'pending'},
+    ]},
+  ],
+  bud:[
+    {id:301,name:'April 2026',emoji:'📅',color:'#22c55e',budget:60,open:false,items:[
+      {id:3001,name:'Target savings',price:39.81,status:'paid'},
+      {id:3002,name:'Extra funds',price:20,status:'paid'},
+    ]},
+    {id:302,name:'May 2026',emoji:'📅',color:'#4f8ef7',budget:260,open:false,items:[{id:3003,name:'Monthly target',price:260,status:'pending'}]},
+    {id:303,name:'Jun 2026',emoji:'📅',color:'#06b6d4',budget:260,open:false,items:[{id:3004,name:'Monthly target',price:260,status:'pending'}]},
+    {id:304,name:'Jul 2026',emoji:'📅',color:'#f59e0b',budget:391,open:false,items:[
+      {id:3005,name:'Monthly target',price:261,status:'pending'},
+      {id:3006,name:'Extra funds',price:130,status:'pending'},
+    ]},
+    {id:305,name:'Aug 2026',emoji:'📅',color:'#7c6dfa',budget:260,open:false,items:[{id:3007,name:'Monthly target',price:260,status:'pending'}]},
+    {id:306,name:'Sep 2026',emoji:'📅',color:'#ec4899',budget:260,open:false,items:[{id:3008,name:'Monthly target',price:260,status:'pending'}]},
+  ]
+};
+
+let curTab='ov', selE=EMOJIS[0], selC=COLORS[0], nid=9000, niid=9000;
+
+function sv(){try{localStorage.setItem('mfh8',JSON.stringify(D));}catch(e){}}
+function ld(){try{const d=localStorage.getItem('mfh8');if(d)D=JSON.parse(d);}catch(e){}}
+function isLoggedIn(){try{return sessionStorage.getItem('mfh_auth')==='1';}catch(e){return false;}}
+function setLogin(v){try{sessionStorage.setItem('mfh_auth',v?'1':'');}catch(e){}}
+
+function doLogin(){
+  const u=document.getElementById('li-user').value.trim();
+  const p=document.getElementById('li-pass').value;
+  const err=document.getElementById('login-err');
+  if(u===U && p===P){
+    err.textContent='';
+    setLogin(true);
+    document.getElementById('login-screen').classList.add('hide');
+    document.getElementById('main-screen').classList.add('show');
+    ld(); RB(); ROV();
+  } else {
+    err.textContent='Incorrect username or password';
+    document.getElementById('li-pass').value='';
+    document.getElementById('li-pass').focus();
+  }
+}
+
+function doLogout(){
+  if(!confirm('Sign out?')) return;
+  setLogin(false);
+  document.getElementById('login-screen').classList.remove('hide');
+  document.getElementById('main-screen').classList.remove('show');
+  document.getElementById('li-user').value='';
+  document.getElementById('li-pass').value='';
+  document.getElementById('login-err').textContent='';
+}
+
+function togglePw(){
+  const inp=document.getElementById('li-pass');
+  inp.type=inp.type==='password'?'text':'password';
+}
+
+function allCats(){return [...D.exp,...D.per,...D.bud];}
+function cT(c){return c.items.reduce((a,b)=>a+(b.price||0),0);}
+function cP(c){return c.items.filter(i=>i.status==='paid').reduce((a,b)=>a+(b.price||0),0);}
+
+function RB(){
+  const cats=allCats();
+  const tot=cats.reduce((a,c)=>a+cT(c),0);
+  const paid=cats.reduce((a,c)=>a+cP(c),0);
+  document.getElementById('b-total').textContent=tot.toFixed(2);
+  document.getElementById('b-paid').textContent=paid.toFixed(2)+'k';
+  document.getElementById('b-pend').textContent=(tot-paid).toFixed(2)+'k';
+  document.getElementById('b-items').textContent=cats.reduce((a,c)=>a+c.items.length,0);
+}
+
+function ST(t,el){
+  curTab=t;
+  document.querySelectorAll('.tb').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+t).classList.add('on');
+  if(t==='ov') ROV(); else RC(t);
+}
+
+function TC(domId){
+  const tab=domId.split('-')[0];
+  const catId=parseInt(domId.split('-')[1]);
+  const cat=(D[tab]||[]).find(c=>c.id===catId); if(!cat) return;
+  cat.open=!cat.open;
+  const ip=document.getElementById('ip-'+domId);
+  const ai=document.getElementById('ai-'+domId);
+  if(ip) ip.classList.toggle('open',cat.open);
+  if(ai) ai.classList.toggle('op',cat.open);
+  sv();
+}
+
+function RC(tab){
+  const wrap=document.getElementById(tab+'-cats'); if(!wrap) return;
+  const cats=D[tab]||[];
+  if(!cats.length){wrap.innerHTML='<div class="empty">No categories yet</div>';return;}
+  wrap.innerHTML='';
+  cats.forEach(cat=>{
+    const domId=tab+'-'+cat.id;
+    const tot=cT(cat),paid=cP(cat);
+    const pp=tot>0?Math.min(100,Math.round(paid/tot*100)):0;
+    const bp=cat.budget>0?Math.min(100,Math.round(tot/cat.budget*100)):0;
+    const card=document.createElement('div');
+    card.className='card';
+    card.innerHTML=`
+      <div style="display:flex;align-items:center">
+        <div class="cat-hdr" onclick="TC('${domId}')">
+          <div class="ci" style="background:${cat.color}22">${cat.emoji}</div>
+          <div class="cn"><div class="cn-name">${cat.name}</div><div class="cn-meta">${cat.items.length} items · ${pp}% paid</div></div>
+          <div class="ca"><div class="ca-tot">${tot.toFixed(2)}k</div><div class="ca-sub">${bp}% of ${cat.budget}k</div></div>
+        </div>
+        <button class="arr-btn" onclick="TC('${domId}')" style="margin-right:12px">
+          <div class="arr-icon ${cat.open?'op':''}" id="ai-${domId}"></div>
+        </button>
+      </div>
+      <div class="prog"><div class="prog-f" style="width:${bp}%;background:${cat.color}"></div></div>
+      <div class="items-panel ${cat.open?'open':''}" id="ip-${domId}">
+        <div id="il-${domId}" style="margin-top:2px">${cat.items.map(it=>IH(tab,cat,it)).join('')}</div>
+        <button class="add-i" onclick="AI('${domId}')">+ Add item</button>
+      </div>`;
+    wrap.appendChild(card);
+  });
+}
+
+function IH(tab,cat,it){
+  return `<div class="ir" id="ir-${cat.id}-${it.id}">
+    <span class="iname" contenteditable="true" onblur="EI('${tab}',${cat.id},${it.id},'name',this)">${it.name}</span>
+    <span class="iprice" contenteditable="true" onblur="EI('${tab}',${cat.id},${it.id},'price',this)">${it.price||0}</span>
+    <button class="sp ${it.status}" onclick="TS('${tab}',${cat.id},${it.id})">${it.status}</button>
+    <button class="db" onclick="DI('${tab}',${cat.id},${it.id})">✕</button>
+  </div>`;
+}
+
+function EI(tab,catId,itemId,field,el){
+  const cat=(D[tab]||[]).find(c=>c.id===catId);
+  const it=cat?.items.find(i=>i.id===itemId); if(!it) return;
+  const v=el.innerText.trim();
+  if(field==='price'){const n=parseFloat(v);it.price=isNaN(n)?0:n;} else it.name=v||it.name;
+  sv(); RB(); if(curTab==='ov') ROV();
+}
+
+function TS(tab,catId,itemId){
+  const cat=(D[tab]||[]).find(c=>c.id===catId);
+  const it=cat?.items.find(i=>i.id===itemId); if(!it) return;
+  it.status=it.status==='paid'?'pending':'paid';
+  const row=document.getElementById('ir-'+catId+'-'+itemId);
+  if(row){const sp=row.querySelector('.sp');if(sp){sp.className='sp '+it.status;sp.textContent=it.status;}}
+  sv(); RB(); if(curTab==='ov') ROV();
+}
+
+function DI(tab,catId,itemId){
+  const cat=(D[tab]||[]).find(c=>c.id===catId); if(!cat) return;
+  cat.items=cat.items.filter(i=>i.id!==itemId);
+  sv(); RB(); RC(tab); if(curTab==='ov') ROV();
+}
+
+function AI(domId){
+  const tab=domId.split('-')[0];
+  const catId=parseInt(domId.split('-')[1]);
+  const cat=(D[tab]||[]).find(c=>c.id===catId); if(!cat) return;
+  const it={id:++niid,name:'New item',price:0,status:'pending'};
+  cat.items.push(it);
+  const il=document.getElementById('il-'+domId);
+  if(il){const d=document.createElement('div');d.innerHTML=IH(tab,cat,it);il.appendChild(d.firstChild);}
+  sv(); RB(); if(curTab==='ov') ROV();
+}
+
+function OAC(tab){
+  selE=EMOJIS[0]; selC=COLORS[0];
+  SM(`<div class="mi-t">New category</div>
+    <div class="mf"><div class="ml">Name</div><input class="minp" id="mn" placeholder="Category name"></div>
+    <div class="mf"><div class="ml">Budget (k EGP)</div><input class="minp" id="mb2" type="number" placeholder="0" step="0.1"></div>
+    <div class="mf"><div class="ml">Icon</div><div class="ep">${EMOJIS.map(e=>`<div class="eo${e===selE?' sl':''}" onclick="PE(this,'${e}')">${e}</div>`).join('')}</div></div>
+    <div class="mf"><div class="ml">Color</div><div class="cp">${COLORS.map(c=>`<div class="co${c===selC?' sl':''}" style="background:${c}" onclick="PC(this,'${c}')"></div>`).join('')}</div></div>
+    <div class="mbs"><button class="mb cc" onclick="CM()">Cancel</button><button class="mb cf" onclick="CAC('${tab}')">Add</button></div>`);
+}
+function PE(el,e){selE=e;document.querySelectorAll('.eo').forEach(x=>x.classList.remove('sl'));el.classList.add('sl');}
+function PC(el,c){selC=c;document.querySelectorAll('.co').forEach(x=>x.classList.remove('sl'));el.classList.add('sl');}
+function CAC(tab){
+  const name=(document.getElementById('mn')?.value||'').trim()||'New category';
+  const budget=parseFloat(document.getElementById('mb2')?.value)||0;
+  D[tab].push({id:++nid,name,emoji:selE,color:selC,budget,open:false,items:[]});
+  CM(); sv(); RB(); RC(tab);
+}
+function SM(h){document.getElementById('MOD-I').innerHTML=h;document.getElementById('MOD').classList.add('op');}
+function CM(){document.getElementById('MOD').classList.remove('op');}
+
+function ROV(){
+  const cats=allCats();
+  const tot=cats.reduce((a,c)=>a+cT(c),0);
+  const paid=cats.reduce((a,c)=>a+cP(c),0);
+  const pct=tot>0?Math.round(paid/tot*100):0;
+  const el=document.getElementById('pg-ov');
+  const r=35,cx=50,cy=50,circ=2*Math.PI*r;
+  let arcs='',off=0;
+  cats.forEach(c=>{const f=tot>0?cT(c)/tot:0,d=f*circ;if(d>0.5){arcs+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c.color}" stroke-width="14" stroke-dasharray="${d} ${circ-d}" stroke-dashoffset="${-off}"/>`;off+=d;}});
+  if(!arcs) arcs=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>`;
+  const top=cats.filter(c=>cT(c)>0).sort((a,b)=>cT(b)-cT(a)).slice(0,5);
+  const mx=top.length?Math.max(...top.map(c=>cT(c))):1;
+  el.innerHTML=`
+    <div class="sh" style="margin-top:8px"><div class="sh-t">Spending breakdown</div></div>
+    <div class="card" style="padding:14px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="donut-wrap"><svg class="donut-svg" viewBox="0 0 100 100">${arcs}</svg><div class="d-center"><div class="d-pct">${pct}%</div><div class="d-lbl">paid</div></div></div>
+        <div style="flex:1;min-width:0">
+          ${top.map(c=>`<div class="leg"><span class="leg-d" style="background:${c.color}"></span><span class="leg-n">${c.emoji} ${c.name}</span><span class="leg-v">${cT(c).toFixed(1)}k</span></div>`).join('')}
+          ${!top.length?'<div style="color:var(--t3);font-size:12px">No data</div>':''}
+        </div>
+      </div>
+    </div>
+    <div class="ov-grid">
+      <div class="sc"><div class="sc-lbl">Total</div><div class="sc-val" style="color:#4f8ef7">${tot.toFixed(1)}k</div></div>
+      <div class="sc"><div class="sc-lbl">Paid</div><div class="sc-val" style="color:#22c55e">${paid.toFixed(1)}k</div></div>
+      <div class="sc"><div class="sc-lbl">Pending</div><div class="sc-val" style="color:#f59e0b">${(tot-paid).toFixed(1)}k</div></div>
+      <div class="sc"><div class="sc-lbl">Categories</div><div class="sc-val" style="color:#7c6dfa">${cats.length}</div></div>
+    </div>
+    <div class="sh"><div class="sh-t">By category</div></div>
+    <div class="card" style="padding:14px">
+      <div class="bar-ch">${top.length?top.map(c=>{const h=Math.max(3,Math.round(cT(c)/mx*64));return `<div class="bc"><div class="bf" style="height:${h}px;background:${c.color}"></div><div class="bl">${c.emoji}</div></div>`;}).join(''):'<div class="empty" style="width:100%">No data</div>'}</div>
+    </div>
+    <div class="sh"><div class="sh-t">Home detail</div></div>
+    <div class="card" style="padding:14px">
+      ${D.exp.map(cat=>{const t=cT(cat),p=cP(cat),pp=t>0?Math.min(100,Math.round(p/t*100)):0;return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div style="width:28px;height:28px;border-radius:8px;background:${cat.color}22;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">${cat.emoji}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:var(--t1)">${cat.name}</span><span style="color:var(--t2)">${t.toFixed(2)}k</span></div><div class="prog"><div class="prog-f" style="width:${pp}%;background:${cat.color}"></div></div></div><span style="font-size:10px;padding:2px 6px;border-radius:20px;background:${cat.color}20;color:${cat.color};flex-shrink:0">${pp}%</span></div>`;}).join('')}
+    </div>`;
+}
+
+// init
+if(isLoggedIn()){
+  document.getElementById('login-screen').classList.add('hide');
+  document.getElementById('main-screen').classList.add('show');
+  ld(); RB(); ROV();
+}
+</script>
